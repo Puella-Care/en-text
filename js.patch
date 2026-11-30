@@ -927,15 +927,6 @@
  content: c(),
  exClass: "reviewPopup"
  },
-@@ -514,7 +514,7 @@
- d++;
- b.preventDefault();
- b = null;
--a.ua.ios && (b = "https://itunes.apple.com/jp/app/%E3%83%9E%E3%82%AE%E3%82%A2%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89-%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%E3%81%BE%E3%81%A9%E3%81%8B%E3%83%9E%E3%82%AE%E3%82%AB%E5%A4%96%E4%BC%9D/id1164785360?l\x3dja\x26ls\x3d1\x26mt\x3d8\x26action\x3dwrite-review");
-+a.ua.ios && (b = "https://itunes.apple.com/jp/app/%E3%83%9E%E3%82%AE%E3%82%A2%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89-%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%E3%81%BE%E3%81%A9%E3%81%8b%E3%83%9E%E3%82%AE%E3%82%AB%E5%A4%96%E4%BC%9D/id1164785360?l\x3dja\x26ls\x3d1\x26mt\x3d8\x26action\x3dwrite-review");
- a.ua.android &&
- (b = "https://play.google.com/store/apps/details?id\x3dcom.aniplex.magireco\x26hl\x3dja");
- if (!window.isBrowser) {
 @@ -532,9 +532,9 @@
  },
  warningPopHandler: function() {
