@@ -574,6 +574,26 @@
  }, null, function() {
  b.doc.getElementById("popupArea").getElementsByClassName("popupTextArea")[0].appendChild(g.render().el);
  var a = localStorage.getItem("GachaSaleSeting");
+--- a/magica/js/mission/DoppelMissionTop.js
++++ b/magica/js/mission/DoppelMissionTop.js
+@@ -84,7 +84,7 @@
+ a.doc.querySelector("#receiveCnt").textContent = this.parentView.receiveCnt;
+ a.doc.querySelector("#doppelMissionGaugeInner").style.width = this.parentView.progressPer + "%";
+ e.startSe(1007);
+-this.parentView.receiveCnt == this.parentView.missionLength && (v(), a.doc.querySelector("#scrollWrap .scrollInner").innerHTML = '\x3cp class\x3d"noMission"\x3e挑戦できるミッションがありません\x3c/p\x3e');
++this.parentView.receiveCnt == this.parentView.missionLength && (v(), a.doc.querySelector("#scrollWrap .scrollInner").innerHTML = '\x3cp class\x3d"noMission"\x3eThere are no available Missions\x3c/p\x3e');
+ this.removeView();
+ a.scrollRefresh()
+ }.bind(this);
+@@ -95,7 +95,7 @@
+ a.responseSetStorage(b);
+ c = !1;
+ new a.PopupClass({
+-content: "ミッション報酬を1件受け取りました。\x3cbr\x3e\x3cbr\x3e※受け取ったアイテムは直接付与されています。",
++content: "Mission Reward(s) Received\x3cbr\x3e\x3cbr\x3e※The Item can be found in your inventory.",
+ closeBtnText: "OK",
+ popupType: "typeC",
+ exClass: "missionPop"
 --- a/magica/js/quest/puellaHistoria/LastBattleBtnView.js
 +++ b/magica/js/quest/puellaHistoria/LastBattleBtnView.js
 @@ -24,9 +24,9 @@
@@ -824,6 +844,246 @@
  },
  contactLink: function(c) {
  c.preventDefault();
+--- a/magica/js/user/BackgroundSet.js
++++ b/magica/js/user/BackgroundSet.js
+@@ -38,10 +38,10 @@
+ }, function(a) {
+ b.responseSetStorage(a);
+ new b.PopupClass({
+-title: "変更完了",
++title: "Changed",
+ popupId: "bgChangePop",
+-content: c.bgName + "を\x3cbr\x3eホーム背景に設定しました。",
+-decideBtnText: "マイページへ",
++content: "Your Home Background has been\x3cbr\x3echanged to " + c.bgName + ".",
++decideBtnText: "Home",
+ canClose: !1
+ }, null, function() {
+ $("#bgChangePop .decideBtn").on(b.cgti, function(a) {
+--- a/magica/js/user/MyPage.js
++++ b/magica/js/user/MyPage.js
+@@ -161,7 +161,7 @@
+ var d = new w({
+ model: {
+ live2dId: c.live2dId,
+-description: "魔法少女",
++description: "Magical Girls",
+ voicePrefixNo: "00"
+ }
+ });
+@@ -225,9 +225,9 @@
+ this.live2dPortrait && (b = "uiHidePop portrait");
+ var v = new a.PopupClass({
+ exClass: b,
+-content: "画面上のボタンを非表示にします。\x3cbr\x3e\x3cbr\x3e非表示に切り替え後は\x3cbr\x3e画面長押しでボタンが表示されます。",
+-decideBtnText: "非表示にする",
+-closeBtnText: "キャンセル",
++content: "This will hide all the buttons on screen.\x3cbr\x3e\x3cbr\x3eOnce the buttons are hidden, tap and\x3cbr\x3ehold on the screen to display them again.",
++decideBtnText: "Hide",
++closeBtnText: "Cancel",
+ showCurtain: !1,
+ canClose: !1
+ }, null, function() {
+@@ -256,7 +256,7 @@
+ c, "text!json/announcements/announcements.json?bust\x3d" + c
+ ], function(c, e, h, n) {
+ new a.PopupClass({
+-title: "お知らせ",
++title: "News",
+ exClass: "announcementPopup",
+ announce: !0
+ }, e, function() {
+@@ -277,13 +277,13 @@
+ etcPopup: function(b) {
+ b.preventDefault();
+ a.isScrolled() || new a.PopupClass({
+-title: "その他",
++title: "Others",
+ popupType: "typeC",
+ exClass: "etcPop"
+ }, F, function() {
+ a.storage.gameUser && a.storage.gameUser.toJSON().closeFunctions &&
+ -1 < a.storage.gameUser.toJSON().closeFunctions.indexOf("FRIEND") && a.addClass(a.doc.getElementById("popupArea").getElementsByClassName("friendBtn")[0], ["grayScale", "limited"]);
+-window.isDebug && (g && g.currentTime && (a.doc.getElementById("backDoorCurrentTimeArea").textContent = "アクセス時:" + g.currentTime), a.doc.querySelector("#popupArea .backDoorBtn").addEventListener(a.cgti, f.backdoor))
++window.isDebug && (g && g.currentTime && (a.doc.getElementById("backDoorCurrentTimeArea").textContent = "Access Time:" + g.currentTime), a.doc.querySelector("#popupArea .backDoorBtn").addEventListener(a.cgti, f.backdoor))
+ })
+ },
+ popupFlgs: function() {
+@@ -335,7 +335,7 @@
+ function(d) {
+ var c = p.sortBy(a.loginBonus, "day"),
+ k = "loginBonusPop",
+-f = "ログインボーナス";
++f = "Login Bonus";
+ !c[0] || "S1" != c[0].pattern && "S2" != c[0].pattern || (k = "loginBonusPop startDash", f = "　");
+ var h = a.loginBonusPeriod,
+ g = a.doc.createElement("div");
+@@ -498,7 +498,7 @@
+ require(["text!template/user/ReviewPopTemp.html"], function(c) {
+ c = p.template(c);
+ new a.PopupClass({
+-title: "マギアレコード運営事務局より",
++title: "Message From Magia Record Operations Team",
+ content: c(),
+ exClass: "reviewPopup"
+ },
+@@ -514,7 +514,7 @@
+ d++;
+ b.preventDefault();
+ b = null;
+-a.ua.ios && (b = "https://itunes.apple.com/jp/app/%E3%83%9E%E3%82%AE%E3%82%A2%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89-%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%E3%81%BE%E3%81%A9%E3%81%8B%E3%83%9E%E3%82%AE%E3%82%AB%E5%A4%96%E4%BC%9D/id1164785360?l\x3dja\x26ls\x3d1\x26mt\x3d8\x26action\x3dwrite-review");
++a.ua.ios && (b = "https://itunes.apple.com/jp/app/%E3%83%9E%E3%82%AE%E3%82%A2%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89-%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%E3%81%BE%E3%81%A9%E3%81%8b%E3%83%9E%E3%82%AE%E3%82%AB%E5%A4%96%E4%BC%9D/id1164785360?l\x3dja\x26ls\x3d1\x26mt\x3d8\x26action\x3dwrite-review");
+ a.ua.android &&
+ (b = "https://play.google.com/store/apps/details?id\x3dcom.aniplex.magireco\x26hl\x3dja");
+ if (!window.isBrowser) {
+@@ -532,9 +532,9 @@
+ },
+ warningPopHandler: function() {
+ new a.PopupClass({
+-title: "マギアレコード運営事務局より",
++title: "Message From Magia Record Operations Team",
+ content: '\x3cdiv class\x3d"scrollInnerWrap"\x3e' + g.userWarning.warning + "\x3c/div\x3e",
+-closeBtnText: "確認しました",
++closeBtnText: "Confirmed",
+ exClass: "warningPop"
+ },
+ null,
+@@ -548,7 +548,7 @@
+ },
+ messagePopHandler: function() {
+ new a.PopupClass({
+-title: "マギアレコード運営事務局より",
++title: "Message From Magia Record Operations Team",
+ content: '\x3cdiv class\x3d"scrollInnerWrap"\x3e' + a.notifyMessage + "\x3c/div\x3e",
+ closeBtnText: "OK",
+ exClass: "warningPop"
+@@ -563,10 +563,10 @@
+ },
+ passwordPopHandler: function() {
+ new a.PopupClass({
+-title: "引き継ぎ・連携用パスワードの設定について",
+-content: '\x3cdiv class\x3d"scrollInnerWrap"\x3e引き継ぎ・連携用パスワードを設定しておくことで\x3cbr\x3e機種変更時や、端末が壊れてしまった場合など\x3cbr\x3eデータを新しい端末に引き継ぐことができます。\x3cbr\x3e\x3cbr\x3eいますぐパスワードを設定しますか？\x3cbr\x3e\x3cbr\x3e\x3cspan class\x3d"c_red"\x3e※パスワードを設定していない場合\x3cbr\x3eこの端末のデータを引き継ぐことはできません。\x3c/span\x3e\x3c/div\x3e',
+-closeBtnText: "あとで設定",
+-decideBtnText: "設定する",
++title: "About Setting a Transfer Password",
++content: '\x3cdiv class\x3d"scrollInnerWrap"\x3eWith a transfer password, you can restore data even from a broken device.\x3cbr\x3e\x3cbr\x3eDo you wish to set up a password now?\x3cbr\x3e\x3cbr\x3e\x3cspan class\x3d"c_red"\x3e※Without a password, you cannot transfer your data.\x3c/span\x3e\x3c/div\x3e',
++closeBtnText: "Set Later",
++decideBtnText: "Configure",
+ exClass: "warningPop"
+ },
+ null,
+@@ -586,8 +586,8 @@
+ },
+ rewardReceiveHandler: function() {
+ new a.PopupClass({
+-title: "受取確認",
+-content: "プレゼントを受け取りました。",
++title: "Confirm to Receive",
++content: "Presents received.",
+ closeBtnText: "OK"
+ }, null, null,
+ function() {
+@@ -708,27 +708,27 @@
+ serial: c
+ }, function(b) {
+ b.messageType ? new a.PopupClass({
+-title: "確認",
+-content: "キャンペーンのプレゼントが受け取れませんでした。[" + {
+-INVALID: "コード不正",
+-DUPLICATE: "受取済",
+-OUT_OF_TERM: "受取期間外"
++title: "Confirm",
++content: "Failed to receive the promotion presents. [" + {
++INVALID: "Code Fail",
++DUPLICATE: "Received",
++OUT_OF_TERM: "Expired"
+ } [b.messageType] +
+ "]",
+ closeBtnText: "OK"
+ }) : new a.PopupClass({
+-title: "確認",
+-content: "キャンペーンのプレゼントを受け取りました。\x3cbr\x3eプレゼントをご確認ください。",
++title: "Confirm",
++content: "You received a Promotional Present.\x3cbr\x3eCheck your present box!",
+ closeBtnText: "OK"
+ });
+ e.deleteRewardPrm();
+ m = new y
+ }) : m = new y
+ }), e.getRewardPrm()), a.questBattleModel = null, a.searchQuestGiftId = null, a.noGetPurchaseStatus = null) : (new a.PopupClass({
+-title: "ユーザーが存在しません",
++title: "Player Does Not Exist",
+ popupId: "successPopup",
+-content: "トップページに戻ります",
+-decideBtnText: "トップページへ",
++content: "Returning to the Title Page",
++decideBtnText: "Title Page",
+ canClose: !1
+ }, null, function() {
+ a.doc.getElementsByClassName("decideBtn")[0].addEventListener(a.cgti, function() {
+@@ -759,8 +759,7 @@
+ e.startVoice(n)
+ }, 200))
+ }, 100)
+-} else c.chara.doubleUnitFlg ? (h.type = 1, h.key = "idle", a.doc.getElementById("MyPage").classList.contains("menuHide") && (h.x = 1024 === a.displayWidth ? f ? Math.floor(a.doc.getElementsByTagName("body")[0].offsetWidth / 2) + 180 : Math.floor(a.doc.getElementsByTagName("body")[0].offsetWidth /
+-2) : f ? Math.floor(a.longSize / 2) + 210 : Math.floor(a.longSize / 2) + 55), g ? (h.isPortrait = !0, h.x = 1024 === a.displayWidth ? Math.floor(a.doc.getElementsByTagName("body")[0].offsetWidth / 2) : Math.floor(a.longSize / 2) + 45, 217 > (window.app_ver.split(".").join("") | 0) ? f ? (h.x = 1024 === a.displayWidth ? Math.floor(a.doc.getElementsByTagName("body")[0].offsetWidth / 2) + 300 : Math.floor(a.longSize / 2) + 390, h.y = 1024 === a.displayWidth ? Math.floor(a.doc.getElementsByTagName("body")[0].offsetHeight / 2) - 120 : Math.floor(a.shortSize / 2) - 95, h.subId =
++} else c.chara.doubleUnitFlg ? (h.type = 1, h.key = "idle", a.doc.getElementById("MyPage").classList.contains("menuHide") && (h.x = 1024 === a.displayWidth ? f ? Math.floor(a.doc.getElementsByTagName("body")[0].offsetWidth / 2) + 180 : Math.floor(a.doc.getElementsByTagName("body")[0].offsetWidth / 2) : f ? Math.floor(a.longSize / 2) + 210 : Math.floor(a.longSize / 2) + 55), g ? (h.isPortrait = !0, h.x = 1024 === a.displayWidth ? Math.floor(a.doc.getElementsByTagName("body")[0].offsetWidth / 2) : Math.floor(a.longSize / 2) + 45, 217 > (window.app_ver.split(".").join("") | 0) ? f ? (h.x = 1024 === a.displayWidth ? Math.floor(a.doc.getElementsByTagName("body")[0].offsetWidth / 2) + 300 : Math.floor(a.longSize / 2) + 390, h.y = 1024 === a.displayWidth ? Math.floor(a.doc.getElementsByTagName("body")[0].offsetHeight / 2) - 120 : Math.floor(a.shortSize / 2) - 95, h.subId =
+ c.chara.doubleUnitLive2dDetail, h.subX = -300, h.subY = 240) : h.y = 1024 === a.displayWidth ? Math.floor(a.doc.getElementsByTagName("body")[0].offsetHeight / 2) : Math.floor(a.shortSize / 2) + 55 : f ? (h.x = 0, h.y = 1024 === a.displayWidth ? 0 : -20, h.subId = c.chara.doubleUnitLive2dDetail) : (h.x = 0, h.y = 1024 === a.displayWidth ? 0 : -20)) : f && (h.subId = c.chara.doubleUnitLive2dDetail, h.subX = -60, h.subY = 0), e.endL2d(), setTimeout(function() {
+ "MyPage" === a.location && (h.txtVisible = "true", e.startL2d(h))
+ }, 100)) : (h.key = "metamorphose", e.storyMotionL2d(h))
+@@ -779,8 +778,7 @@
+ }).toJSON().point && b.push(29);
+ a.storage.userStatusList.findWhere({
+ statusId: "BTP"
+-}).toJSON().point >=
+-a.storage.userStatusList.findWhere({
++}).toJSON().point >= a.storage.userStatusList.findWhere({
+ statusId: "MAX_BTP"
+ }).toJSON().point && b.push(30);
+ return b[Math.floor(Math.random() * b.length)]
+--- a/magica/js/util/CardUtil.js
++++ b/magica/js/util/CardUtil.js
+@@ -186,23 +186,23 @@
+ }) : l.storage.userCardListEx = new u(a)
+ };
+ var v = {
+-BALANCE: "バランス",
+-ATTACK: "アタック",
+-DEFENSE: "ディフェンス",
+-MAGIA: "マギア",
+-HEAL: "ヒール",
+-SUPPORT: "サポート",
+-ULTIMATE: "アルティメット",
+-CIRCLE_MAGIA: "円環マギア",
+-CIRCLE_SUPPORT: "円環サポート",
+-EXCEED: "エクシード",
+-AKUMA: "あくま",
+-ARUTEMETTO: "あるてぃめっと",
+-INFINITE: "インフィニット",
+-MUGENDAI: "むげんだい",
+-MYSTIC: "ミスティック",
+-DEVIL: "悪魔",
+-LASTCONNECT: "ラストコネクト"
++BALANCE: "Balanced",
++ATTACK: "Attack",
++DEFENSE: "Defense",
++MAGIA: "Magia",
++HEAL: "Heal",
++SUPPORT: "Support",
++ULTIMATE: "Ultimate",
++CIRCLE_MAGIA: "Cycle Magia",
++CIRCLE_SUPPORT: "Cycle Support",
++EXCEED: "Exceed",
++AKUMA: "\"Devil\"",
++ARUTEMETTO: "\"Ultimate\"",
++INFINITE: "Infinite",
++MUGENDAI: "\"Infinite\"",
++MYSTIC: "Mystic",
++DEVIL: "Devil",
++LASTCONNECT: "Last Connect"
+ };
+ d.addExStatus = function(a, b, c, k) {
+ a.maxRare = d.maxRank(a);
 --- a/magica/js/view/collection/CollectionDetailView.js
 +++ b/magica/js/view/collection/CollectionDetailView.js
 @@ -118,7 +118,11 @@
@@ -1189,6 +1449,155 @@
  closeBtnText: "OK",
  popupType: "typeC"
  });
+--- a/magica/js/view/item/ItemListPartView.js
++++ b/magica/js/view/item/ItemListPartView.js
+@@ -62,7 +62,7 @@
+ a.modelSet()
+ });
+ new b.PopupClass({
+-title: "デスティニージェム変換",
++title: "Exchange Destiny Gems",
+ popupType: "typeE",
+ exClass: "itemSalePop"
+ });
+@@ -73,7 +73,7 @@
+ var a = this,
+ c = $("#saleCaution").text();
+ new b.PopupClass({
+-title: "デスティニージェム変換",
++title: "Exchange Destiny Gems",
+ popupType: "typeA",
+ content: c,
+ exClass: "saleCautionPop",
+@@ -81,7 +81,7 @@
+ decideBtnEvent: function() {
+ a.popupHandler()
+ },
+-closeBtnText: "キャンセル"
++closeBtnText: "Cancel"
+ })
+ },
+ rePopupHandler: function() {
+@@ -94,7 +94,7 @@
+ a.modelSet()
+ });
+ new b.PopupClass({
+-title: "デスティニージェム変換",
++title: "Exchange Destiny Gems",
+ popupType: "typeE",
+ exClass: "itemSalePop"
+ });
+@@ -108,7 +108,7 @@
+ }).toJSON();
+ console.log("_newModel", a);
+ a.lbItemNum !== this.model.lbItemNum && (1 > a.lbItemNum ? (this.removeView(), b.scrollRefresh(null, null, !0), 1 > b.doc.getElementById("gem").getElementsByClassName("wrap").length &&
+-'\x3cp class\x3d"noItems"\x3eデスティニージェムを所持していません\x3c/p\x3e' !== b.doc.getElementById("gem").innerHTML && (b.doc.getElementById("gem").innerHTML = '\x3cp class\x3d"noItems"\x3eデスティニージェムを所持していません\x3c/p\x3e')) : (this.model = a, this.render()))
++'\x3cp class\x3d"noItems"\x3eYou have no Destiny Gems.\x3c/p\x3e' !== b.doc.getElementById("gem").innerHTML && (b.doc.getElementById("gem").innerHTML = '\x3cp class\x3d"noItems"\x3eYou have no Destiny Gems.\x3c/p\x3e')) : (this.model = a, this.render()))
+ }
+ },
+ removeView: function() {
+--- a/magica/js/view/item/ItemListView.js
++++ b/magica/js/view/item/ItemListView.js
+@@ -68,8 +68,8 @@
+ e.each(d, function(a, b) {
+ 0 < a.lbItemNum && (a = new f(a, "lbItem"), r.appendChild(a.render().el), t++)
+ });
+-1 > g ? a.doc.getElementById("item").innerHTML = '\x3cp class\x3d"noItems"\x3e素材を所持していません\x3c/p\x3e' : a.doc.getElementById("item").appendChild(l);
+-1 > t ? a.doc.getElementById("gem").innerHTML = '\x3cp class\x3d"noItems"\x3eデスティニージェムを所持していません\x3c/p\x3e' : a.doc.getElementById("gem").appendChild(r);
++1 > g ? a.doc.getElementById("item").innerHTML = '\x3cp class\x3d"noItems"\x3eYou have no Materials.\x3c/p\x3e' : a.doc.getElementById("item").appendChild(l);
++1 > t ? a.doc.getElementById("gem").innerHTML = '\x3cp class\x3d"noItems"\x3eYou have no Destiny Gems.\x3c/p\x3e' : a.doc.getElementById("gem").appendChild(r);
+ 0 < n && (a.doc.getElementById("sticker").appendChild(q), a.scrollSet("scrollMainWrap", "stickerInner"), a.removeClass(a.doc.getElementById("tabBtn").getElementsByClassName("sticker")[0], "none"));
+ q = r = l = null;
+ a.setGlobalView();
+--- a/magica/js/view/item/ItemSalePopupView.js
++++ b/magica/js/view/item/ItemSalePopupView.js
+@@ -112,7 +112,7 @@
+ }).quantity | 0 : 0;
+ var g = c.isCrystal ? "crystal saleComplete" : "saleComplete";
+ new a.PopupClass({
+-title: "デスティニージェム変換",
++title: "Exchange Destiny Gems",
+ content: e({
+ selectNum: c.selectNum,
+ model: c.model,
+--- a/magica/js/view/purchase/PurchasePopup.js
++++ b/magica/js/view/purchase/PurchasePopup.js
+@@ -23,7 +23,7 @@
+ createDom: function() {
+ var b = this;
+ new a.PopupClass({
+-title: "マギアストーン購入",
++title: "Purchase Magia Stones",
+ content: "",
+ popupType: "typeB",
+ exClass: "purchasePop"
+@@ -38,7 +38,7 @@
+ if (!a.isScrolled()) {
+ var d = this;
+ new a.PopupClass({
+-title: "特定商取引法・資金決済法に関して",
++title: "About the Specified Commercial Transactions/Payment Services Acts",
+ content: t,
+ popupType: "typeB"
+ }, null, null, function() {
+@@ -109,7 +109,7 @@
+ if (18 >
+ c && (d += a.purchaseSaving.commonMoney.coin, 16 > c && 5E3 < d || 3E4 < d)) {
+ new a.PopupClass({
+-content: "月の購入限度額を超える為、\x3cbr\x3e購入することができません。",
++content: "You cannot complete this transaction\x3cbr\x3edue to your monthly purchase limit.",
+ closeBtnText: "OK",
+ exClass: "purchaseError",
+ popupType: "typeC"
+@@ -135,8 +135,8 @@
+ };
+ "error" !== c.resultCode && (a.responseSetStorage(c),
+ a.tapBlock(!1), new a.PopupClass({
+-title: "年齢認証",
+-content: "ありがとうございます。\x3cbr\x3e年齢認証が完了しました。\x3cbr\x3e引き続きゲームをお楽しみください。",
++title: "Age Verification",
++content: "Thank you very much.\x3cbr\x3eYour age has been verified.\x3cbr\x3ePlease enjoy more of what we have to offer.",
+ closeBtnText: "OK",
+ exClass: "purchasePop"
+ }, null, null, e))
+@@ -144,7 +144,7 @@
+ };
+ d = h.template(g.getElementsByClassName("birthCheckFirst")[0].innerText);
+ new a.PopupClass({
+-title: "年齢認証が必要です",
++title: "Age Verification Required",
+ content: d(),
+ exClass: "purchasePop"
+ }, null, null, n);
+@@ -153,7 +153,7 @@
+ if (!a.isScrolled()) {
+ b = h.template(g.getElementsByClassName("birthInputs")[0].innerText);
+ new a.PopupClass({
+-title: "年齢認証",
++title: "Age Verification",
+ content: b(),
+ exClass: "purchasePop"
+ }, null, null, n);
+--- a/magica/js/view/purchase/PurchasePopupPartView.js
++++ b/magica/js/view/purchase/PurchasePopupPartView.js
+@@ -28,7 +28,7 @@
+ var c = this.parentView,
+ d;
+ new a.PopupClass({
+-content: "このアイテムは現在購入できません。\x3cbr\x3e少し時間を空けてから、\x3cbr\x3eアプリの再起動をお試しください。",
++content: "This item is currently unavailable for purchase.\x3cbr\x3ePlease wait a few moments,\x3cbr\x3eand then try restarting the app.",
+ closeBtnText: "OK",
+ exClass: "purchaseError",
+ popupType: "typeC"
+@@ -48,7 +48,7 @@
+ c.removeView()
+ }, 16 > b && 5E3 < k || 3E4 < k)) {
+ new a.PopupClass({
+-content: "月の購入限度額を超える為、\x3cbr\x3e購入することができません。",
++content: "Transaction exceeds the monthly purchase\x3cbr\x3elimit and thus cannot be completed.",
+ closeBtnText: "OK",
+ exClass: "purchaseError",
+ popupType: "typeC"
 --- a/magica/js/view/quest/MainQuestView.js
 +++ b/magica/js/view/quest/MainQuestView.js
 @@ -1,4 +1,9 @@
@@ -1243,3 +1652,107 @@
  tap: !0,
  click: !0,
  scrollFit: !0,
+--- a/magica/js/view/system/AnnounceView.js
++++ b/magica/js/view/system/AnnounceView.js
+@@ -175,16 +175,16 @@
+ b.doc.getElementById("announceTitle").getElementsByClassName("announceMultiLine")[0].innerHTML = d;
+ switch (a.category) {
+ case "NEW":
+-a = "お知らせ";
++a = "News";
+ break;
+ case "MNT":
+-a = "メンテナンス";
++a = "Maintenance";
+ break;
+ case "UPD":
+-a = "アップデート";
++a = "Update";
+ break;
+ default:
+-a = "お知らせ"
++a = "News"
+ }
+ b.doc.getElementById("categoryBanner").innerText = a;
+ b.doc.getElementById("innerDate").innerText =
+@@ -223,16 +223,16 @@
+ b.doc.getElementById("announceTitle").getElementsByClassName("announceMultiLine")[0].innerHTML = d;
+ switch (a.category) {
+ case "NEW":
+-a = "お知らせ";
++a = "News";
+ break;
+ case "MNT":
+-a = "メンテナンス";
++a = "Maintenance";
+ break;
+ case "UPD":
+-a = "アップデート";
++a = "Update";
+ break;
+ default:
+-a = "お知らせ"
++a = "News"
+ }
+ b.doc.getElementById("categoryBanner").innerText = a;
+ b.doc.getElementById("innerDate").innerText = Number(c[1]) + "/" + Number(c[2].split(" ")[0]);
+@@ -269,16 +269,16 @@
+ b.doc.getElementById("announceTitle").getElementsByClassName("announceMultiLine")[0].innerHTML = d;
+ switch (a.category) {
+ case "NEW":
+-a = "お知らせ";
++a = "News";
+ break;
+ case "MNT":
+-a = "メンテナンス";
++a = "Maintenance";
+ break;
+ case "UPD":
+-a = "アップデート";
++a = "Update";
+ break;
+ default:
+-a = "お知らせ"
++a = "News"
+ }
+ b.doc.getElementById("categoryBanner").innerText = a;
+ b.doc.getElementById("innerDate").innerText = Number(c[1]) + "/" + Number(c[2].split(" ")[0]);
+@@ -293,7 +293,7 @@
+ };
+ c.addEventListener(b.cgti, a, !1);
+ c = b.doc.getElementsByClassName("newsClose")[0];
+-c.innerText = "閉じる";
++c.innerText = "Close";
+ b.addClass(c, "eventClose");
+ b.removeClass(c, "newsClose");
+ c.addEventListener(b.cgti, a, !1);
+@@ -321,16 +321,16 @@
+ b.doc.getElementById("announceTitle").getElementsByClassName("announceMultiLine")[0].innerHTML = d;
+ switch (a.category) {
+ case "NEW":
+-a = "お知らせ";
++a = "News";
+ break;
+ case "MNT":
+-a = "メンテナンス";
++a = "Maintenance";
+ break;
+ case "UPD":
+-a = "アップデート";
++a = "Update";
+ break;
+ default:
+-a = "お知らせ"
++a = "News"
+ }
+ b.doc.getElementById("categoryBanner").innerText = a;
+ b.doc.getElementById("innerDate").innerText = Number(c[1]) + "/" + Number(c[2].split(" ")[0]);
+@@ -345,7 +345,7 @@
+ };
+ c.addEventListener(b.cgti, a, !1);
+ c = b.doc.getElementsByClassName("newsClose")[0];
+-c.innerText = "閉じる";
++c.innerText = "Close";
+ b.addClass(c, "eventClose");
+ b.removeClass(c, "newsClose");
+ c.addEventListener(b.cgti, a, !1);
