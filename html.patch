@@ -3053,7 +3053,17 @@
  			<ul class="dropList flexBox">
 --- a/magica/template/quest/QuestResult.html
 +++ b/magica/template/quest/QuestResult.html
-@@ -80,10 +80,10 @@
+@@ -27,7 +27,8 @@
+ 			%>
+ 			<div class="missionTextBox<%= missionClass %>" id="missionText<%= index+1 %>">
+ 				<%
+-					var missionDescription = mission.description.replace(/\s+/g,"");
++					// FIX(LiviaMedeiros): remove `.replace(/\s+/g,"")`, allowing spaces in mission descriptions
++					var missionDescription = mission.description;
+ 				%>
+ 				<div class="textWrap"><p class="c_white"><%= missionDescription %></p></div>
+ 				<div class="clearSprite<% if(missionStatus === 'CLEAR'){ %> anim<% } %>"></div>
+@@ -80,10 +81,10 @@
  			<div class="expWrap" id="expWrap">
  				<!-- Exp:プレイヤー系 -->
  				<div class="expWrapTitle exp"></div>
@@ -3066,7 +3076,7 @@
  				<div class="exp">
  					<div class="exGuageWrap">
  						<div class="exGuageBar" id="exRankGuageBar"></div>
-@@ -101,16 +101,16 @@
+@@ -101,16 +102,16 @@
  			<!-- リザルト表示2ページ目:アイテム系 -->
  			<div class="itemWrap off" id="itemWrap">
  				<div class="expWrapTitle item"></div>
@@ -3087,7 +3097,7 @@
  				<dd><span class="c_red"><%= (gameUser.riche) %></span>&nbsp;CC</dd>
  			</dl>
  			<!-- 2ページ目ここまで -->
-@@ -227,28 +227,28 @@
+@@ -227,28 +228,28 @@
  	<div id="rankPop">
  		<div id="rankUpTitle"></div>
  		<div id="rankUpWrap" class="commonFrame1<%='<% if(number.beforeMaxFollow === number.afterMaxFollow){ %\>'%> notFollowUp<%='<% } %\>'%>">
@@ -3121,7 +3131,7 @@
  			<%='<% } %\>'%>
  			<span class="btn TE b_pink rankPopClose popupCloseBtn"><span class="b_screen"></span>OK</span>
  		</div>
-@@ -297,7 +297,7 @@
+@@ -297,7 +298,7 @@
  		</div>
  		<div class="epFlashWrap"></div>
  	</div>
@@ -3130,7 +3140,7 @@
  	<div class="getEpExNum ts_white"></div>
  
  </script>
-@@ -305,7 +305,7 @@
+@@ -305,7 +306,7 @@
  <!-- フォローポップアップ -->
  <script type="text/template" id="followPopTemp">
  
@@ -3139,7 +3149,7 @@
  	<div class="followCount"><%='<%= follow %\>'%>/<%='<%= maxFollow %\>'%></div>
  
  	<!-- 属性ボタン -->
-@@ -332,7 +332,7 @@
+@@ -332,7 +333,7 @@
  			<div class="supportUnitWrap">
  				<p class='level'>Rank<%="<%= model.userRank %\>"%></p>
  				<p class='playerName c_purple'><%="<%= _.escape(model.userName) %\>"%></p>
@@ -3148,7 +3158,7 @@
  
  				<!-- サポートキャラ：属性別に表示 -->
  				<div id="supportDecks"></div>
-@@ -340,10 +340,10 @@
+@@ -340,10 +341,10 @@
  		</div>
  	</div>
  
@@ -3162,7 +3172,7 @@
  
  </script>
  
-@@ -387,7 +387,7 @@
+@@ -387,7 +388,7 @@
  		<p class='charaTitle c_purple' ><%="<%= model.chara.title %\>"%></p>
  	<%="<% } %\>"%>
  

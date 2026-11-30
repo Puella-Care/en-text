@@ -345,7 +345,7 @@
  g.sectionId = a.sectionId;
  g.title = a.section.title;
 -"CHARA" == a.section.questType ? (c.toJSON().chara.title && (g.title += "(" + c.toJSON().chara.title + ")"), g.sectionNo = a.section.genericIndex + "話") : "COSTUME" == a.section.questType && (e = (a.section.genericId + "").slice(-2), e = b.storage.userLive2dList.findWhere({
-+"CHARA" == a.section.questType ? (c.toJSON().chara.title && (g.title += "(" + c.toJSON().chara.title + ")"), g.sectionNo = a.section.genericIndex + "Ep.") : "COSTUME" == a.section.questType && (e = (a.section.genericId + "").slice(-2), e = b.storage.userLive2dList.findWhere({
++"CHARA" == a.section.questType ? (c.toJSON().chara.title && (g.title += "(" + c.toJSON().chara.title + ")"), g.sectionNo = "Ep." + a.section.genericIndex) : "COSTUME" == a.section.questType && (e = (a.section.genericId + "").slice(-2), e = b.storage.userLive2dList.findWhere({
  charaId: c.toJSON().charaId,
  live2dId: e
  }), c.toJSON().chara.title && (g.title += "(" + c.toJSON().chara.title + ")"), e && (g.sectionNo = e.toJSON().live2d.description));
@@ -360,7 +360,7 @@
  f.each(a.questInfoList, function(a, c, g) {
  g = {};
 -g.storyTitle = a.questBattle.sectionIndex + "話";
-+g.storyTitle = a.questBattle.sectionIndex + "Ep.";
++g.storyTitle = "Ep." + a.questBattle.sectionIndex;
  g.storyIds = a.questBattle.startStory;
  a.secret && (g.storyIds = a.questBattle.startStory + "_" + a.secret);
  g.isOpen = a.cleared;
